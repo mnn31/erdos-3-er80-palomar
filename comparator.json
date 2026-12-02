@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos3.erdos_3.variants.uniform_tail_iff",
+    "Erdos3.erdos_3.variants.uniform_tail_three",
+    "Erdos3.erdos_3.variants.uniform_tail"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith", "Set.IsAPOfLength", "Set.IsAPOfLengthFree",
+    "Set.IsAPOfLengthFree.maxCard", "Erdos3.r"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

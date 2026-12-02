@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 3 and Erdős's 1980 uniform tail question"
+  description: >-
+    Erdős (1980) asked whether for every epsilon > 0 and every k there is N such that every set of
+    integers at least N with no k-term arithmetic progression has sum of reciprocals below epsilon.
+    This formalization proves that, for each k >= 3, this uniform tail property is equivalent to the
+    k-term case of Erdős Problem 3 (a set whose reciprocal sum diverges contains a k-term
+    progression). It also derives the property for k = 3 from a Kelley-Meka type bound on r_3(N),
+    and for every k >= 3 from Erdős Problem 3; both are explicit hypotheses. The equivalence goes
+    through a dyadic reformulation and a construction that places extremal progression-free sets in
+    disjoint dyadic windows.
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10"]
+
+sources:
+  - title: "Equivalence of Erdős's uniform tail question with the k-term case of Erdős Problem 3"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented in this formalization and in google-deepmind/formal-conjectures#8269.
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "P. Erdős"
+    type: article
+    location: "Ann. Discrete Math. (1980), 89-115, p. 92"
+    relationship: background
+    note: "Poses the uniform tail question."
+  - title: "Erdős Problem 3"
+    authors:
+      - "T. Bloom"
+    type: web discussion
+    location: "https://www.erdosproblems.com/3"
+    relationship: background
+    note: "Statement of the problem."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/blob/48826f608768cdc2bdab7c6996a30a34c70d453e/ErdosLean/Erdos169Er80.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1."
+
+status:
+  scope: >-
+    Formalized: the equivalence for each k >= 3 unconditionally, and the uniform tail property
+    for k = 3 and for all k >= 3 under the explicit hypotheses stated in Challenge.lean (a
+    Kelley-Meka type bound, and Erdős Problem 3, respectively). The hypotheses themselves are
+    not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "Proofs and Lean formalization assisted with Claude (Anthropic): agents found the argument and wrote the Lean proof; agent referees checked it."
+      cost:
+        wall_time: "about a day of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the build and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: >-
+    In formal-conjectures the two conditional statements are unconditional statements whose proofs
+    assume erdos_3.variants.kelley_meka and erdos_3; here those assumptions are explicit hypotheses
+    with the same content (the notation r 3 N << f is written as Asymptotics.IsBigO atTop).
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: "Three agent referees checked the argument; the formal-conjectures statements were approved by a reviewer on PR #8269."
+
+alignment:
+  namespace: "Erdos3"
+  statements:
+    - source: "Erdős (1980), uniform tail question, equivalence with Problem 3 at k"
+      lean: "Erdos3.erdos_3.variants.uniform_tail_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional, every k >= 3."
+    - source: "Uniform tail property for k = 3"
+      lean: "Erdos3.erdos_3.variants.uniform_tail_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Under a Kelley-Meka type bound, taken as a hypothesis."
+    - source: "Uniform tail property for all k >= 3"
+      lean: "Erdos3.erdos_3.variants.uniform_tail"
+      module: "Challenge"
+      status: "proved"
+      note: "Under Erdős Problem 3, taken as a hypothesis."
+
+acknowledgements: "Built on Mathlib. The definitions and statements follow the formal-conjectures project."
