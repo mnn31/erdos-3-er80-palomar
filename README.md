@@ -9,8 +9,6 @@ type bound and for all `k` from Problem 3 (both explicit hypotheses).
 `Challenge.lean` has the statements, `Solution.lean` the proofs. Definitions and statements follow
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-Proofs and Lean formalization assisted with Claude (Anthropic).
-
 ```bash
 lake exe cache get
 lake build
