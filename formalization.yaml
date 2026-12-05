@@ -27,7 +27,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented in this formalization and in google-deepmind/formal-conjectures#8269.
+      First presented in this formalization; the statements are also proposed to formal-conjectures in google-deepmind/formal-conjectures#8269.
   - title: "A survey of problems in combinatorial number theory"
     authors:
       - "P. Erdős"
@@ -82,7 +82,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "none"
-  notes: "Three agent referees checked the argument; the formal-conjectures statements were approved by a reviewer on PR #8269."
+  notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
 
 alignment:
   namespace: "Erdos3"
