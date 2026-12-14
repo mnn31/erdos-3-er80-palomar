@@ -27,7 +27,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented in this formalization; the statements are also proposed to formal-conjectures in google-deepmind/formal-conjectures#8269.
+      First presented by the author on 24 November 2026, together with a Lean proof, in google-deepmind/formal-conjectures#8269, which links the Lean file in mnn31/erdos-lean listed under related_formalizations. No earlier publication is known. This submission contains the same proof, ported from Lean 4.33.1 to the Lean module system.
   - title: "A survey of problems in combinatorial number theory"
     authors:
       - "P. Erdős"
@@ -46,7 +46,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/mnn31/erdos-lean/blob/48826f608768cdc2bdab7c6996a30a34c70d453e/ErdosLean/Erdos169Er80.lean"
     relationship: supersedes
-    note: "The same proof on Lean 4.33.1."
+    note: "The author's earlier version of this proof (Lean 4.33.1), linked from formal-conjectures#8269 since 24 November 2026; ported here to the module system with the same argument."
 
 status:
   scope: >-
